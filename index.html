@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giáo Án Tập Luyện 7 Ngày Tại Nhà | Bảng Chống Đẩy Đa Dụng & Kegel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="dot-blue"></span>
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-green"></span>
+        </div>
+        <div>
+          <h1 class="brand-title">Lộ Trình 7 Ngày Tại Nhà</h1>
+          <p class="brand-sub">Nam giới thể trạng trung bình • Bảng chống đẩy đa dụng &amp; Kegel</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="btnOverview" type="button" title="Xem tổng quan cả tuần">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Tổng quan tuần</span>
+        </button>
+        <button class="btn-ghost" id="btnThemeToggle" type="button" title="Đổi giao diện Sáng / Tối">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-ghost danger-hover" id="btnResetAll" type="button" title="Đặt lại toàn bộ tuần">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Tuần mới</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- PROGRESS SUMMARY STRIP -->
+    <section class="stats-strip" aria-label="Tiến độ tổng quan">
+      <div class="stat-card stat-card-wide">
+        <div class="stat-top">
+          <span class="stat-label">Tiến độ hoàn thành tuần</span>
+          <span class="stat-value" id="overallPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallBar" style="width: 0%"></div>
+        </div>
+        <p class="stat-foot" id="overallDetail">0 / 0 bài tập đã hoàn thành</p>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Ngày hoàn thành</span>
+        <div class="stat-big"><span id="daysDoneCount">0</span><small>/7</small></div>
+        <p class="stat-foot" id="daysLeftText">Còn 7 ngày chưa hoàn thành</p>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Bài Kegel</span>
+        <div class="stat-big kegel-accent"><span id="kegelDoneCount">0</span><small>/7</small></div>
+        <p class="stat-foot" id="kegelFootText">Tập đều mỗi ngày để khỏe sàn chậu</p>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Chưa hoàn thành</span>
+        <div class="stat-big warn-accent"><span id="pendingTotalCount">0</span></div>
+        <p class="stat-foot">Bài tập còn chờ tick hoàn thành</p>
+      </div>
+    </section>
+
+    <!-- 7-DAY SELECTOR -->
+    <nav class="day-strip" id="dayStrip" aria-label="Chọn ngày tập luyện">
+      <!-- Render bởi app.js -->
+    </nav>
+
+    <!-- MAIN CONTENT GRID -->
+    <main class="main-grid">
+      <!-- LEFT COLUMN: DAY HEADER + EXERCISE CHECKLIST -->
+      <section class="workout-column">
+        <article class="day-hero" id="dayHero">
+          <!-- Render bởi app.js -->
+        </article>
+
+        <!-- FILTER BAR & DAY ACTIONS -->
+        <div class="list-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Lọc trạng thái bài tập">
+            <button class="filter-tab active" data-filter="all" type="button">
+              Tất cả <span class="tab-count" id="countAll">0</span>
+            </button>
+            <button class="filter-tab" data-filter="pending" type="button">
+              Chưa hoàn thành <span class="tab-count warn" id="countPending">0</span>
+            </button>
+            <button class="filter-tab" data-filter="done" type="button">
+              Đã hoàn thành <span class="tab-count ok" id="countDone">0</span>
+            </button>
+          </div>
+
+          <div class="day-bulk-actions">
+            <button class="btn-solid-sm" id="btnCompleteDay" type="button">Tick xong cả ngày</button>
+            <button class="btn-ghost-sm" id="btnClearDay" type="button">Bỏ chọn ngày</button>
+          </div>
+        </div>
+
+        <!-- EXERCISE LIST -->
+        <div class="exercise-list" id="exerciseList">
+          <!-- Render bởi app.js -->
+        </div>
+
+        <!-- DAILY NOTE -->
+        <section class="note-card">
+          <div class="note-head">
+            <label for="dailyNote">Ghi chú cá nhân cho <span id="noteDayLabel">Ngày 1</span></label>
+            <span class="note-saved" id="noteSavedIndicator">Đã tự động lưu</span>
+          </div>
+          <textarea id="dailyNote" rows="2" placeholder="Ví dụ: Hôm nay chống đẩy góc Xanh dương thêm được 2 rep, Kegel giữ 3s thoải mái..."></textarea>
+        </section>
+      </section>
+
+      <!-- RIGHT COLUMN: BOARD COLOR GUIDE + KEGEL TIMER + REST TIMER -->
+      <aside class="sidebar-column">
+        <!-- PUSH-UP BOARD VISUAL GUIDE -->
+        <section class="panel board-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Sơ đồ bảng chống đẩy 4 màu</h2>
+              <p class="panel-sub" id="boardFocusLabel">Màu ưu tiên hôm nay</p>
+            </div>
+          </div>
+
+          <div class="board-svg-wrap" id="boardSvgWrap" aria-label="Sơ đồ minh họa bảng chống đẩy đa dụng 4 màu">
+            <svg viewBox="0 0 360 156" class="board-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Base Board -->
+              <rect x="8" y="8" width="344" height="140" rx="16" class="board-base"/>
+              <rect x="18" y="18" width="324" height="120" rx="11" class="board-inner"/>
+              <!-- Center Fold Line -->
+              <line x1="180" y1="18" x2="180" y2="138" class="board-fold"/>
+              <circle cx="180" cy="78" r="14" class="board-center-badge"/>
+              <text x="180" y="82" text-anchor="middle" class="board-center-text">PRO</text>
+
+              <!-- BLUE (CHEST) - Left & Right horizontal wide/narrow -->
+              <g class="board-slot" data-color="blue">
+                <rect x="34" y="34" width="60" height="10" rx="5" fill="#3b82f6"/>
+                <rect x="50" y="54" width="54" height="10" rx="5" fill="#3b82f6"/>
+                <rect x="266" y="34" width="60" height="10" rx="5" fill="#3b82f6"/>
+                <rect x="256" y="54" width="54" height="10" rx="5" fill="#3b82f6"/>
+              </g>
+
+              <!-- RED (SHOULDERS) - Angled -->
+              <g class="board-slot" data-color="red">
+                <rect x="34" y="74" width="56" height="10" rx="5" fill="#ef4444" transform="rotate(24 62 79)"/>
+                <rect x="86" y="82" width="46" height="10" rx="5" fill="#ef4444" transform="rotate(24 109 87)"/>
+                <rect x="270" y="74" width="56" height="10" rx="5" fill="#ef4444" transform="rotate(-24 298 79)"/>
+                <rect x="228" y="82" width="46" height="10" rx="5" fill="#ef4444" transform="rotate(-24 251 87)"/>
+              </g>
+
+              <!-- YELLOW (BACK) - Outer angled reverse -->
+              <g class="board-slot" data-color="yellow">
+                <rect x="44" y="112" width="54" height="10" rx="5" fill="#f59e0b" transform="rotate(-16 71 117)"/>
+                <rect x="114" y="42" width="44" height="10" rx="5" fill="#f59e0b" transform="rotate(-55 136 47)"/>
+                <rect x="262" y="112" width="54" height="10" rx="5" fill="#f59e0b" transform="rotate(16 289 117)"/>
+                <rect x="202" y="42" width="44" height="10" rx="5" fill="#f59e0b" transform="rotate(55 224 47)"/>
+              </g>
+
+              <!-- GREEN (TRICEPS) - Inner vertical parallel -->
+              <g class="board-slot" data-color="green">
+                <rect x="134" y="76" width="10" height="48" rx="5" fill="#22c55e"/>
+                <rect x="152" y="76" width="10" height="48" rx="5" fill="#22c55e"/>
+                <rect x="198" y="76" width="10" height="48" rx="5" fill="#22c55e"/>
+                <rect x="216" y="76" width="10" height="48" rx="5" fill="#22c55e"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="color-legend" id="colorLegend">
+            <button class="legend-chip" data-color="blue" type="button">
+              <span class="swatch" style="background:#3b82f6"></span>Xanh dương: Ngực
+            </button>
+            <button class="legend-chip" data-color="red" type="button">
+              <span class="swatch" style="background:#ef4444"></span>Đỏ: Vai
+            </button>
+            <button class="legend-chip" data-color="yellow" type="button">
+              <span class="swatch" style="background:#f59e0b"></span>Vàng: Lưng
+            </button>
+            <button class="legend-chip" data-color="green" type="button">
+              <span class="swatch" style="background:#22c55e"></span>Xanh lá: Tay sau
+            </button>
+          </div>
+          <p class="legend-tip" id="legendTip">Chạm vào từng màu để xem mẹo cắm tay cầm đúng góc.</p>
+        </section>
+
+        <!-- INTERACTIVE KEGEL TIMER -->
+        <section class="panel kegel-panel" id="kegelPanel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Bộ đếm nhịp Kegel</h2>
+              <p class="panel-sub" id="kegelSubtitle">Chọn ngày để đồng bộ bài tập</p>
+            </div>
+            <button class="btn-icon" id="btnKegelSound" type="button" title="Bật / tắt âm báo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+          </div>
+
+          <div class="kegel-stage">
+            <div class="kegel-orb-wrap">
+              <div class="kegel-ring"></div>
+              <div class="kegel-orb" id="kegelOrb">
+                <span class="kegel-phase" id="kegelPhase">Sẵn sàng</span>
+                <span class="kegel-count" id="kegelCount">--</span>
+              </div>
+            </div>
+
+            <div class="kegel-meta">
+              <div>Hiệp <strong id="kegelRoundNow">1</strong>/<span id="kegelRoundTotal">3</span></div>
+              <div>Lần <strong id="kegelRepNow">0</strong>/<span id="kegelRepTotal">10</span></div>
+            </div>
+            <p class="kegel-protocol" id="kegelProtocolText"></p>
+          </div>
+
+          <div class="kegel-controls">
+            <button class="btn-kegel-start" id="btnKegelStart" type="button">Bắt đầu</button>
+            <button class="btn-ghost-sm" id="btnKegelReset" type="button">Đặt lại</button>
+          </div>
+
+          <details class="kegel-safety">
+            <summary>Lưu ý tập Kegel đúng kỹ thuật</summary>
+            <ul>
+              <li>Hít thở tự nhiên, <strong>tuyệt đối không nín thở</strong> khi siết.</li>
+              <li>Không gồng cơ mông, đùi trong hay thắt bụng dưới quá mức.</li>
+              <li>Không tập khi đang đi tiểu (chỉ dừng dòng 1 lần đầu để nhận diện đúng cơ).</li>
+            </ul>
+          </details>
+        </section>
+
+        <!-- REST TIMER -->
+        <section class="panel rest-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Đồng hồ nghỉ giữa hiệp</h2>
+              <p class="panel-sub">Tự động báo khi hết giờ nghỉ</p>
+            </div>
+            <span class="rest-display" id="restDisplay">01:00</span>
+          </div>
+          <div class="rest-presets">
+            <button class="preset-btn" data-sec="30" type="button">30s</button>
+            <button class="preset-btn" data-sec="45" type="button">45s</button>
+            <button class="preset-btn active" data-sec="60" type="button">60s</button>
+            <button class="preset-btn" data-sec="75" type="button">75s</button>
+            <button class="preset-btn" data-sec="90" type="button">90s</button>
+          </div>
+          <div class="rest-actions">
+            <button class="btn-solid-sm" id="btnRestToggle" type="button">Bắt đầu nghỉ</button>
+            <button class="btn-ghost-sm" id="btnRestReset" type="button">Đặt lại</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>Lưu ý: Mọi tiến độ được lưu tự động trên trình duyệt (localStorage). Nghỉ đủ ngủ 7–8 tiếng, uống 2–2.5L nước/ngày và bổ sung đủ đạm để phát triển cơ đều.</p>
+    </footer>
+  </div>
+
+  <!-- WEEKLY OVERVIEW MODAL -->
+  <div class="modal-backdrop" id="overviewModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="overviewTitle">Tổng quan hoàn thành cả 7 ngày</h2>
+          <p class="panel-sub">Bấm vào từng ngày để chuyển nhanh. Các bài chưa tick sẽ hiển thị rõ trạng thái.</p>
+        </div>
+        <button class="btn-icon" id="btnCloseOverview" type="button" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div class="modal-backdrop" id="resetModal" hidden>
+    <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <div class="modal-head">
+        <h2 id="resetTitle">Bắt đầu tuần tập mới?</h2>
+      </div>
+      <p class="modal-body-text">Thao tác này sẽ bỏ đánh dấu toàn bộ <strong>7 ngày</strong> để mọi bài tập quay về trạng thái <strong>Chưa hoàn thành</strong> (ghi chú cá nhân sẽ được giữ lại).</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="btnCancelReset" type="button">Hủy</button>
+        <button class="btn-danger" id="btnConfirmReset" type="button">Đặt lại cả tuần</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
